@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8f6" />
+  <title>我的 GitHub 網站清單</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8f6;
+      --surface: #ffffff;
+      --text: #222b27;
+      --muted: #68746e;
+      --line: #e3e8e3;
+      --green: #2d7358;
+      --green-hover: #215640;
+      --pale: #e9f2ec;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #77b99a; outline-offset: 3px; }
+    .wrap { width: min(850px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 64px; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .1em; margin: 0 0 10px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    h1 { font-size: clamp(27px, 4.5vw, 36px); letter-spacing: -.035em; line-height: 1.22; margin: 0; }
+    .sub { margin: 10px 0 0; font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .profile { flex: 0 0 auto; text-decoration: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 9px 13px; font-size: 13px; font-weight: 650; }
+    .profile:hover { border-color: var(--green); }
+    .toolbar { display: flex; gap: 10px; margin-top: 28px; }
+    .search { position: relative; flex: 1; }
+    .search svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #85928a; }
+    input { appearance: none; width: 100%; height: 48px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 0 15px 0 43px; font-size: 15px; outline: none; }
+    input:focus { border-color: var(--green); }
+    input::placeholder { color: #98a39a; }
+    .refresh { flex: 0 0 auto; height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); padding: 0 16px; cursor: pointer; font-weight: 650; }
+    .refresh:hover { background: #eef4ef; }
+    .refresh:disabled { opacity: .6; cursor: wait; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 2px 14px; color: var(--muted); font-size: 13px; }
+    #count { color: var(--text); font-weight: 700; }
+    #status { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 99px; background: #b9c4bb; display: inline-block; }
+    .dot.good { background: #4e9a71; }
+    .dot.warn { background: #c18a45; }
+    .list { display: grid; gap: 11px; }
+    .item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 19px 20px; }
+    .item-main { flex: 1 1 240px; min-width: 0; }
+    .item-title { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 750; overflow-wrap: anywhere; }
+    .item-desc { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+    .item-url { display: block; margin-top: 8px; color: var(--green); font-size: 12px; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
+    .item-url:hover { text-decoration: underline; }
+    .item-date { margin-top: 8px; color: #8d9990; font-size: 12px; }
+    .actions { display: flex; flex: 0 0 auto; gap: 8px; }
+    .open, .copy { display: inline-flex; align-items: center; justify-content: center; height: 39px; border-radius: 9px; padding: 0 13px; text-decoration: none; cursor: pointer; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .open { background: var(--green); color: white; border: 1px solid var(--green); }
+    .open:hover { background: var(--green-hover); }
+    .copy { color: var(--green); border: 1px solid #d3e6d8; background: var(--pale); }
+    .copy:hover { background: #dbeadf; }
+    .empty { padding: 50px 22px; background: white; border: 1px dashed #cdd9cf; border-radius: 16px; text-align: center; color: var(--muted); line-height: 1.8; }
+    .empty strong { display: block; color: var(--text); margin-bottom: 6px; font-size: 16px; }
+    footer { margin-top: 25px; color: #89938d; font-size: 12px; line-height: 1.8; }
+    footer a { color: var(--green); }
+    @media (max-width: 520px) {
+      .wrap { padding-top: 30px; }
+      header { flex-direction: column; gap: 15px; }
+      .toolbar { margin-top: 23px; }
+      .refresh { padding: 0 12px; }
+      .item { padding: 17px; gap: 15px; }
+      .actions { flex: 1 1 100%; }
+      .open, .copy { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">PERSONAL LINK INDEX</p>
+    <header>
+      <div>
+        <h1>我的 GitHub 網站</h1>
+        <p class="sub">自動整理 GitHub Pages 網址。每次打開，都是最新清單。</p>
+      </div>
+      <a class="profile" id="profile" href="https://github.com/reliveot" target="_blank" rel="noopener noreferrer">GitHub：reliveot ↗</a>
+    </header>
+
+    <section class="toolbar" aria-label="搜尋及更新">
+      <label class="search" for="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="search" placeholder="搜尋網站名稱或網址…" autocomplete="off" />
+      </label>
+      <button class="refresh" id="refresh" type="button">↻ 更新</button>
+    </section>
+
+    <div class="meta" aria-live="polite">
+      <span id="count">正在讀取…</span>
+      <span id="status"><i class="dot"></i> 連線中</span>
+    </div>
+    <section class="list" id="list" aria-label="網站清單">
+      <div class="empty">正在取得 GitHub 上的網站…</div>
+    </section>
+    <footer>
+      只會顯示已啟用 GitHub Pages 的公開專案；每次開啟或按「更新」都會重新讀取。<br />
+      如果某個網站使用自訂網域，請在該 Repository 的 <b>About → Website</b> 填上實際網址。
+    </footer>
+  </main>
+
+  <script>
+    'use strict';
+    // 唯一需要修改的設定：GitHub 使用者名稱
+    const GITHUB_USER = 'reliveot';
+    const CACHE_KEY = 'my-gh-pages-v1-' + GITHUB_USER.toLowerCase();
+    const $ = (id) => document.getElementById(id);
+    const state = { sites: [], loading: false, cached: false };
+
+    $('profile').href = 'https://github.com/' + encodeURIComponent(GITHUB_USER);
+    $('profile').textContent = 'GitHub：' + GITHUB_USER + ' ↗';
+
+    function safeWebsiteUrl(repo) {
+      // 網站若有自訂網址，優先採用 Repo About 的 Website 欄位。
+      if (repo.homepage) {
+        try {
+          const candidate = new URL(repo.homepage);
+          if (['https:', 'http:'].includes(candidate.protocol) &&
+              !/(^|\.)github\.com$/i.test(candidate.hostname)) {
+            return candidate.href;
+          }
+        } catch (_) { /* 無效網址則回退到 GitHub Pages */ }
+      }
+      const owner = repo.owner?.login || GITHUB_USER;
+      const domain = owner.toLowerCase() + '.github.io';
+      if (repo.name.toLowerCase() === domain) return 'https://' + domain + '/';
+      return 'https://' + domain + '/' + encodeURIComponent(repo.name) + '/';
+    }
+
+    function normalizeRepo(repo) {
+      return {
+        name: repo.name,
+        description: repo.description || '',
+        url: safeWebsiteUrl(repo),
+        pushed_at: repo.pushed_at || repo.updated_at || '',
+      };
+    }
+
+    function showStatus(message, kind) {
+      const status = $('status');
+      status.replaceChildren();
+      const dot = document.createElement('i');
+      dot.className = 'dot' + (kind ? ' ' + kind : '');
+      status.append(dot, document.createTextNode(' ' + message));
+    }
+
+    function emptyState(title, detail) {
+      const div = document.createElement('div');
+      div.className = 'empty';
+      const strong = document.createElement('strong');
+      strong.textContent = title;
+      div.append(strong, document.createTextNode(detail));
+      return div;
+    }
+
+    function dateText(value) {
+      if (!value) return '';
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return '';
+      return '最後修改：' + d.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    }
+
+    async function copyText(value, button) {
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        }
+      } catch (_) { /* 可退回傳統複製 */ }
+      if (!copied) {
+        const input = document.createElement('textarea');
+        input.value = value;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.append(input);
+        input.focus();
+        input.select();
+        try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+        input.remove();
+      }
+      if (copied) {
+        button.textContent = '已複製 ✓';
+        setTimeout(() => { button.textContent = '複製網址'; }, 1600);
+      } else {
+        window.prompt('請手動複製網址：', value);
+      }
+    }
+
+    function makeItem(site) {
+      const item = document.createElement('article');
+      item.className = 'item';
+      const main = document.createElement('div');
+      main.className = 'item-main';
+      const title = document.createElement('h2');
+      title.className = 'item-title';
+      title.textContent = site.name;
+      main.append(title);
+      if (site.description) {
+        const desc = document.createElement('p');
+        desc.className = 'item-desc';
+        desc.textContent = site.description;
+        main.append(desc);
+      }
+      const linkText = document.createElement('a');
+      linkText.className = 'item-url';
+      linkText.href = site.url;
+      linkText.target = '_blank';
+      linkText.rel = 'noopener noreferrer';
+      linkText.textContent = site.url;
+      main.append(linkText);
+      const date = document.createElement('div');
+      date.className = 'item-date';
+      date.textContent = dateText(site.pushed_at);
+      main.append(date);
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+      const open = document.createElement('a');
+      open.className = 'open';
+      open.href = site.url;
+      open.target = '_blank';
+      open.rel = 'noopener noreferrer';
+      open.textContent = '開啟網站 ↗';
+      const copy = document.createElement('button');
+      copy.className = 'copy';
+      copy.type = 'button';
+      copy.textContent = '複製網址';
+      copy.addEventListener('click', () => copyText(site.url, copy));
+      actions.append(open, copy);
+      item.append(main, actions);
+      return item;
+    }
+
+    function render() {
+      const q = $('search').value.trim().toLocaleLowerCase();
+      const sites = state.sites.filter((s) => [s.name, s.description, s.url]
+        .some((value) => value.toLocaleLowerCase().includes(q)));
+      $('count').textContent = q
+        ? `找到 ${sites.length} 個網站（共 ${state.sites.length} 個）`
+        : `共 ${state.sites.length} 個網站`;
+      const list = $('list');
+      list.replaceChildren();
+      if (!sites.length) {
+        list.append(state.sites.length
+          ? emptyState('找不到符合的網站', '試試其他關鍵字。')
+          : emptyState(state.loading ? '讀取中…' : '還沒有找到 GitHub Pages 網站',
+              state.loading ? '正在取得公開專案清單。' : '請確認專案已在 Settings → Pages 啟用網站，或按「更新」重試。'));
+      } else {
+        const fragment = document.createDocumentFragment();
+        sites.forEach((site) => fragment.append(makeItem(site)));
+        list.append(fragment);
+      }
+    }
+
+    async function fetchRepos() {
+      let all = [];
+      for (let page = 1; page <= 20; page++) {
+        const endpoint = `https://api.github.com/users/${encodeURIComponent(GITHUB_USER)}/repos?per_page=100&page=${page}&sort=pushed&direction=desc&type=owner`;
+        const response = await fetch(endpoint, {
+          cache: 'no-store',
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!response.ok) {
+          let message = `GitHub API 回應 ${response.status}`;
+          if (response.status === 403 || response.status === 429) message += '（可能暫時超出讀取次數限制）';
+          if (response.status === 404) message += '（找不到使用者帳號）';
+          throw new Error(message);
+        }
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error('GitHub 回傳了非預期的資料');
+        all = all.concat(data);
+        if (data.length < 100) break;
+      }
+      return all.filter((repo) => repo.has_pages && !repo.disabled)
+        .map(normalizeRepo)
+        .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
+    }
+
+    function readCache() {
+      try {
+        const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cache && Array.isArray(cache.sites) && cache.sites.every((s) =>
+          s && typeof s.name === 'string' && typeof s.url === 'string' && /^https?:\/\//.test(s.url))) {
+          state.sites = cache.sites;
+          state.cached = true;
+          render();
+          showStatus('顯示上次的清單，正在更新…');
+        }
+      } catch (_) { /* 不支援本機儲存時仍可正常運作 */ }
+    }
+
+    async function refresh() {
+      if (state.loading) return;
+      state.loading = true;
+      $('refresh').disabled = true;
+      $('refresh').textContent = '更新中…';
+      showStatus(state.cached ? '正在更新清單…' : '正在連線…');
+      if (!state.cached) render();
+      try {
+        state.sites = await fetchRepos();
+        state.cached = true;
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ sites: state.sites, time: Date.now() })); } catch (_) { }
+        showStatus('已更新 · ' + new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }), 'good');
+      } catch (err) {
+        showStatus((state.cached ? '更新失敗，顯示上次清單 · ' : '讀取失敗 · ') + err.message, 'warn');
+      } finally {
+        state.loading = false;
+        $('refresh').disabled = false;
+        $('refresh').textContent = '↻ 更新';
+        render();
+      }
+    }
+
+    $('search').addEventListener('input', render);
+    $('refresh').addEventListener('click', refresh);
+    readCache();
+    refresh();
+  </script>
+</body>
+</html>
